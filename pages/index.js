@@ -4,10 +4,10 @@ import PdfCanvas from '@components/PdfCanvas'
 
 const COMIC_EXTENSIONS = new Set(['.png', '.pdf'])
 
-export async function getServerSideProps() {
+export async function getStaticProps() {
   const fs = require('fs')
   const path = require('path')
-  const comicsDir = path.join(process.cwd(), 'comics')
+  const comicsDir = path.join(process.cwd(), 'public', 'comics')
   let files = []
 
   try {
@@ -120,7 +120,7 @@ export default function Home({ pages = [] }) {
         setIndex((current) => Math.max(current - 1, 0))
       }
       if (event.key === 'ArrowRight') {
-        setIndex((current) => Math.min(current + 1, files.length - 1))
+        setIndex((current) => Math.min(current + 1, pages.length - 1))
       }
     }
 
@@ -135,7 +135,7 @@ export default function Home({ pages = [] }) {
     if (!currentFile) {
       return ''
     }
-    return `/api/comics/${encodeURIComponent(currentFile)}`
+    return `/comics/${encodeURIComponent(currentFile)}`
   }, [currentFile])
 
   const nextPage = pages?.[index + 1]
@@ -152,7 +152,7 @@ export default function Home({ pages = [] }) {
           <link
             rel="preload"
             as="image"
-            href={`/api/comics/${encodeURIComponent(nextFile)}`}
+            href={`/comics/${encodeURIComponent(nextFile)}`}
           />
         )}
       </Head>
